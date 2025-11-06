@@ -1,0 +1,17 @@
+Commands for Splunk Forwarder on Linux:
+
+sudo ./splunkforwarder/splunk add forward-server 10.0.2.114:9997
+
+sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/squid/access.log
+
+sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/secure
+
+sudo /opt/splunkforwarder/bin/splunk start
+
+
+RESET SPLUNKFORWARDER PERMISSIONS:
+sudo chmod 700 /opt/splunkforwarder/
+
+local splunk login:
+splunk
+Student01?

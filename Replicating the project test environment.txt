@@ -1,0 +1,39 @@
+TestDC:
+Rename device to TestDC
+Install AD DS
+Install DNS
+Promote to Domain Controller (test.here)
+
+TestClient:
+Rename device to TestClient
+Set TestDC as preferred DNS
+Join Domain (test.here) ((NOT WORKGROUP))
+
+TestDC:
+Create users:
+	ITAdmin (Same groups as Administrator)
+	Pleb1
+	Pleb2
+Create Policies (currently blank):
+	Remote Login Policy
+	Password Policy
+	Proxy Policy
+	Application Policy
+Login as ITAdmin (successful)
+Login as Pleb1 (unsuccessful, no permission)
+
+REMOTE LOGIN POLICY:
+TestDC:
+Login as ITAdmin
+Make new user group "Domain Staff", add Pleb1 and Pleb2
+Make new "TestComp" Organisational Unit, add TestClient
+Make new "Remote Login Policy" Group Policy Object, add to "TestComp" and "Domain Controller Policies"
+Edit "Remote Login Policy" to include:
+	Windows Settings -> Security Settings -> Local Policies -> User Rights Assignment -> Allow Login through Terminal Services, Add "Remote Desktop Users" and "Administrators"
+	Windows Settings -> Security Settings -> Restricted Groups, Add "Domain Staff" as Member Of "Remote Desktop Users"
+	Administrative Templates -> Windows Components -> Remote Desktop -> Session Host -> Connections, set Allow Users to Connect Remotely to Enabled
+Do group policy update on TestDC and TestClient
+Remote login should be enabled for all domain users (add non-administrator users to "Domain Staff" for privileges)
+
+
+

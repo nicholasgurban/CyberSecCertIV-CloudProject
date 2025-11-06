@@ -1,0 +1,29 @@
+Login:
+105605125@student.swin.edu.au
+Student01?
+
+
+RDP PORT:
+:3389
+SSH PORT:
+:22
+
+Bastion:
+44.201.35.168
+ssh -i "NRAD-Group-2.pem" ec2-user@44.201.35.168
+
+Splunk:
+ssh -i "NRAD-Group-2.pem" -L 12345:10.0.2.114:3389 ec2-user@44.201.35.168
+10.0.2.114
+
+Active Directory Controller
+ssh -i "NRAD-Group-2.pem" -L 12345:10.0.3.137:3389 ec2-user@44.201.35.168
+10.0.3.137
+Administrator
+4Ef4!?vyJ0*Rov-xI$R-AtT(OCm(HYk*
+
+Windows Client
+ssh -i "NRAD-Group-2.pem" -L 12345:10.0.2.18:3389 ec2-user@44.201.35.168
+10.0.2.18
+Administrator
+e&pe%5ARp@uD)K4Y-t5nn)6GR)-7Vd)R
